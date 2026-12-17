@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anupamsapkota.com.np/sitemap-index.xml
+Sitemap: https://www.anupamsapkota.com.np/sitemap-index.xml
 
 # Answer engines and AI crawlers may index all public pages.
 User-agent: GPTBot

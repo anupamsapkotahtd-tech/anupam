@@ -3,8 +3,8 @@ export type Locale = 'en' | 'ne';
 export const site = {
   name: 'Anupam Sapkota',
   title: 'Coffee Consultant & Educator',
-  domain: 'anupamsapkota.com.np',
-  url: 'https://anupamsapkota.com.np',
+  domain: 'www.anupamsapkota.com.np',
+  url: 'https://www.anupamsapkota.com.np',
   tagline: 'Building Skills. Empowering People. Transforming Coffee Businesses.',
   description:
     'Anupam Sapkota is a Coffee Consultant & Educator based in Nepal, offering barista training, coffee education, cafe consulting, and workforce development for Nepal and the international coffee industry.',

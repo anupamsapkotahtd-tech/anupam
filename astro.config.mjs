@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const SITE = 'https://anupamsapkota.com.np';
+const SITE = 'https://www.anupamsapkota.com.np';
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
 function pathnameOf(url) {

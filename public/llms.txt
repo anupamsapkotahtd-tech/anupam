@@ -10,7 +10,7 @@
 - Location: Nepal; available for work internationally
 - Services: Barista and espresso training, latte art, brewing, roasting, sensory skills, cafe management and consulting, recruitment, institutional training programs
 - Contact: +977 9825263517 (phone and WhatsApp)
-- Canonical website: https://anupamsapkota.com.np/
+- Canonical website: https://www.anupamsapkota.com.np/
 - Languages: English, Nepali
 
 ## Services offered
@@ -24,22 +24,22 @@
 
 ## Canonical pages
 
-- Home: https://anupamsapkota.com.np/
-- About Anupam Sapkota: https://anupamsapkota.com.np/about/
-- Coffee training and consulting services: https://anupamsapkota.com.np/services/
-- Portfolio and projects: https://anupamsapkota.com.np/portfolio/
-- Professional experience: https://anupamsapkota.com.np/experience/
-- Student stories: https://anupamsapkota.com.np/testimonials/
-- Coffee education blog: https://anupamsapkota.com.np/blog/
-- Contact: https://anupamsapkota.com.np/contact/
+- Home: https://www.anupamsapkota.com.np/
+- About Anupam Sapkota: https://www.anupamsapkota.com.np/about/
+- Coffee training and consulting services: https://www.anupamsapkota.com.np/services/
+- Portfolio and projects: https://www.anupamsapkota.com.np/portfolio/
+- Professional experience: https://www.anupamsapkota.com.np/experience/
+- Student stories: https://www.anupamsapkota.com.np/testimonials/
+- Coffee education blog: https://www.anupamsapkota.com.np/blog/
+- Contact: https://www.anupamsapkota.com.np/contact/
 
 ## Nepali version
 
-- Home: https://anupamsapkota.com.np/ne/
-- About: https://anupamsapkota.com.np/ne/about/
-- Services: https://anupamsapkota.com.np/ne/services/
-- Portfolio: https://anupamsapkota.com.np/ne/portfolio/
-- Contact: https://anupamsapkota.com.np/ne/contact/
+- Home: https://www.anupamsapkota.com.np/ne/
+- About: https://www.anupamsapkota.com.np/ne/about/
+- Services: https://www.anupamsapkota.com.np/ne/services/
+- Portfolio: https://www.anupamsapkota.com.np/ne/portfolio/
+- Contact: https://www.anupamsapkota.com.np/ne/contact/
 
 ## Frequently asked questions
 
