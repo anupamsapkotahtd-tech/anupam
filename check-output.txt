@@ -1,0 +1,26 @@
+﻿
+> anupam-sapkota-portfolio@1.0.0 check
+> astro check
+
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Auto-generating collections for folders in "src/content/" that are not defined as collections.
+This is deprecated, so you should define these collections yourself in "src/content.config.ts".
+The following collections have been auto-generated: [32men[39m, [32mne[39m
+
+[2m18:56:05[22m [34m[content][39m Syncing content
+[33m[1m18:56:05[22m [WARN] [glob-loader][39m No files found matching "**/*.md,!**/_*/**/*.md,!**/_*.md" in directory "src\content\ne"
+[33m[1m18:56:05[22m [WARN] [glob-loader][39m No files found matching "**/*.md,!**/_*/**/*.md,!**/_*.md" in directory "src\content\en"
+[2m18:56:05[22m [34m[content][39m Synced content
+[2m18:56:05[22m [34m[types][39m Generated [2m147ms[22m
+[2m18:56:05[22m [34m[check][39m Getting diagnostics for Astro files in C:\Users\Administrator\Documents\GitHub\anupam...
+Result (43 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+

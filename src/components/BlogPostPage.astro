@@ -1,0 +1,109 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site, ui, localizedPath, type Locale } from '@/config/site';
+import { getBlogPosts, getBlogPost, type BlogPost } from '@/content/blog';
+import FaqSection from './FaqSection.astro';
+
+interface Props { locale: Locale; slug: string }
+const { locale, slug } = Astro.props;
+const t = ui[locale];
+const p = (path: string) => localizedPath(path, locale);
+const post = getBlogPost(locale, slug);
+if (!post) throw new Error(`Blog post not found: ${slug}`);
+const others = getBlogPosts(locale).filter((item: BlogPost) => item.slug !== slug).slice(0, 3);
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${new URL(Astro.url.pathname, site.url).toString()}#article`,
+  headline: post.title,
+  description: post.excerpt,
+  image: new URL(post.image, site.url).toString(),
+  datePublished: post.dateISO,
+  dateModified: post.dateISO,
+  author: { '@id': `${site.url}/#person` },
+  publisher: { '@id': `${site.url}/#organization` },
+  mainEntityOfPage: new URL(Astro.url.pathname, site.url).toString(),
+  inLanguage: locale === 'ne' ? 'ne' : 'en',
+  keywords: post.category,
+  about: { '@id': `${site.url}/#person` }
+};
+---
+
+<BaseLayout
+  title={`${post.title} | Anupam Sapkota`}
+  description={post.excerpt}
+  locale={locale}
+  image={post.image}
+  jsonLd={[articleJsonLd]}
+>
+  <article>
+    <section class="bg-espresso text-cream section-pad">
+      <div class="container-shell max-w-4xl">
+        <a href={p('/blog/')} class="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-caramel/90 hover:text-caramel">
+          <span aria-hidden="true">←</span> {locale === 'ne' ? 'ब्लगमा फर्कनुहोस्' : 'Back to Blog'}
+        </a>
+        <p class="eyebrow eyebrow-on-dark mt-8">{post.category}</p>
+        <h1 class="mt-4 font-serif text-4xl leading-tight md:text-5xl lg:text-6xl">{post.title}</h1>
+        <p class="mt-6 max-w-3xl text-lg leading-8 text-cream/78">{post.excerpt}</p>
+        <p class="mt-6 text-sm text-cream/60">{post.date} · {post.read} · Anupam Sapkota</p>
+      </div>
+    </section>
+
+    <section class="section-pad bg-cream">
+      <div class="container-shell grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div class="max-w-3xl">
+          <figure class="overflow-hidden rounded-2xl border border-[#D8CABB] bg-[#DDD0C0]">
+            <img src={post.image} alt={post.alt} class="aspect-[16/10] w-full object-cover" width="1200" height="750" />
+          </figure>
+          <div class="prose mt-10 space-y-6">
+            {post.body.map((paragraph) => <p class="text-lg leading-9 text-[#4A3F38]">{paragraph}</p>)}
+          </div>
+          <div class="mt-12 rounded-2xl border border-[#D8CABB] bg-[#FBF7F1] p-7">
+            <h2 class="font-serif text-2xl text-espresso">{locale === 'ne' ? 'मुख्य बुँदाहरू' : 'Key takeaways'}</h2>
+            <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+              {post.takeaways.map((point) => (
+                <li class="flex gap-3 leading-7 text-[#4A3F38]">
+                  <span class="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-coffee"></span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="mt-10 rounded-2xl bg-[#EFE6D8] p-7">
+            <h2 class="font-serif text-2xl text-espresso">{locale === 'ne' ? 'तालिम र परामर्श' : 'Training and consulting'}</h2>
+            <p class="mt-3 leading-7 text-[#5A4D44]">{locale === 'ne' ? 'व्यावहारिक कफी तालिम र क्याफे परामर्शका लागि अनुपम सापकोटासँग सम्पर्क गर्नुहोस्।' : 'Get in touch with Anupam Sapkota for practical coffee training and cafe consulting support.'}</p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a href={p('/services/')} class="btn-outline-dark">{locale === 'ne' ? 'सेवाहरू हेर्नुहोस्' : 'View services'}</a>
+              <a href={p('/contact/')} class="btn-primary">{t.ctaPrimary}</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:sticky lg:top-28 lg:self-start">
+          <div class="card p-6">
+            <p class="eyebrow text-coffee">{locale === 'ne' ? 'यो पनि पढ्नुहोस्' : 'Keep reading'}</p>
+            <ul class="mt-5 space-y-5">
+              {others.map((item) => (
+                <li>
+                  <a href={p(`/blog/${item.slug}/`)} class="group block">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-coffee">{item.category}</span>
+                    <span class="mt-1 block font-serif text-lg leading-snug text-espresso group-hover:text-coffee">{item.title}</span>
+                    <span class="mt-1 block text-xs text-[#7A6A5F]">{item.read}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="mt-6 card p-6">
+            <p class="font-serif text-xl text-espresso">{site.name}</p>
+            <p class="mt-1 text-sm uppercase tracking-[0.18em] text-coffee">{site.title}</p>
+            <p class="mt-4 text-sm leading-7 text-[#5A4D44]">{locale === 'ne' ? 'नेपाल र अन्तर्राष्ट्रिय रूपमा कफी शिक्षा र परामर्श।' : 'Coffee education and consulting in Nepal and internationally.'}</p>
+            <a href={p('/about/')} class="mt-4 inline-flex items-center text-sm font-semibold text-coffee underline decoration-caramel/50 underline-offset-4">{locale === 'ne' ? 'अनुपमबारे' : 'About Anupam'} <span class="ml-2" aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </article>
+  <FaqSection locale={locale} topic="blog" />
+</BaseLayout>

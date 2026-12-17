@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Photo placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#8A6248"/>
+      <stop offset="100%" stop-color="#4A3328"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <ellipse cx="300" cy="300" rx="120" ry="135" fill="#F4EDE2" fill-opacity="0.14"/>
+  <circle cx="300" cy="270" r="88" fill="#F4EDE2" fill-opacity="0.16"/>
+  <path d="M120 750 C150 560 220 500 300 500 C380 500 450 560 480 750 Z" fill="#F4EDE2" fill-opacity="0.13"/>
+  <text x="300" y="700" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#F4EDE2" fill-opacity="0.55">Photo coming soon</text>
+</svg>

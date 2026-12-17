@@ -1,0 +1,228 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site, ui, localizedPath, type Locale } from '@/config/site';
+import { getContent } from '@/content';
+import FaqSection from './FaqSection.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+const c = getContent(locale);
+const p = (path: string) => localizedPath(path, locale);
+const verifiedStats = Object.values(site.stats).filter((s) => s.verified);
+---
+<BaseLayout title={c.meta.home.title} description={c.meta.home.description} locale={locale}>
+  <section class="relative overflow-hidden bg-espresso text-cream">
+    <div class="grain absolute inset-0 opacity-40"></div>
+    <div class="pointer-events-none absolute -right-10 top-1/2 hidden -translate-y-1/2 select-none lg:block" aria-hidden="true">
+      <div class="relative flex h-[28rem] w-[28rem] items-center justify-center rounded-full border border-caramel/10">
+        <div class="absolute inset-10 rounded-full border border-caramel/10"></div>
+        <div class="absolute inset-24 rounded-full border border-caramel/10"></div>
+        <span class="font-serif text-[11rem] leading-none text-caramel/[0.07]">AS</span>
+      </div>
+    </div>
+    <div class="container-shell relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2 lg:py-28">
+      <div>
+        <p class="eyebrow eyebrow-on-dark">{t.eyebrow}</p>
+        <h1 class="mt-5 font-serif text-4xl leading-[1.1] tracking-tight text-cream sm:text-5xl lg:text-6xl">
+          {t.heroH1}
+        </h1>
+        <p class="mt-3 font-serif text-xl text-caramel sm:text-2xl">{t.heroTitle}</p>
+        <p class="mt-6 max-w-xl text-lg leading-8 text-cream/78">{c.home.intro}</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href={p('/contact/')} class="btn-primary">{t.ctaPrimary}</a>
+          <a href={p('/portfolio/')} class="btn-outline">{t.ctaPortfolio}</a>
+        </div>
+        <p class="mt-8 text-sm tracking-wide text-cream/60">{t.basedIn}</p>
+      </div>
+      <div class="relative mx-auto w-full max-w-lg">
+        <div class="absolute -inset-4 rounded-[2rem] border border-caramel/20"></div>
+        <div class="overflow-hidden rounded-[2rem] border border-white/10 bg-[#3A2D25] shadow-2xl">
+          <img src="/images/profile/anupam-portrait.jfif" alt="Anupam Sapkota, Coffee Consultant and Educator" class="aspect-[4/5] w-full object-cover object-top" loading="eager" fetchpriority="high" width="800" height="1000" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {verifiedStats.length > 0 && (
+    <section class="border-y border-caramel/20 bg-[#2A211C] text-cream">
+      <div class="container-shell grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
+        {verifiedStats.map((s) => (
+          <div class="text-center">
+            <p class="font-serif text-3xl text-caramel md:text-4xl">{s.value}</p>
+            <p class="mt-2 text-xs uppercase tracking-[0.18em] text-cream/70">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section-pad bg-cream">
+    <div class="container-shell grid gap-12 lg:grid-cols-2 lg:items-end">
+      <div>
+        <p class="eyebrow">{locale === 'ne' ? 'परिचय' : 'About'}</p>
+        <h2 class="display-title mt-4 text-espresso">{locale === 'ne' ? 'कफी पेशेवरहरू विकास। कफी व्यवसायहरू समर्थन।' : 'Developing Coffee Professionals. Supporting Coffee Businesses.'}</h2>
+      </div>
+      <div>
+        <p class="body-lead">{c.home.aboutTeaser}</p>
+        <a href={p('/about/')} class="mt-6 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-coffee underline decoration-caramel/50 underline-offset-4 hover:text-espresso">
+          {t.learnMore} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="container-shell mt-12 grid gap-6 md:grid-cols-3">
+      {c.home.highlights.map((h, i) => (
+        <div class="card overflow-hidden">
+          <img
+            src={['/images/highlights/coffee-education.jpeg', '/images/highlights/industry-experience.jpeg', '/images/highlights/people-growth.jpeg'][i]}
+            alt={`${h.title} — Anupam Sapkota, Coffee Consultant & Educator`}
+            class="h-72 w-full object-cover sm:h-80"
+            loading="lazy"
+            width="800"
+            height="400"
+          />
+          <div class="p-7">
+            <h3 class="font-serif text-2xl text-espresso">{h.title}</h3>
+            <p class="mt-3 leading-7 text-[#5A4D44]">{h.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad bg-[#EFE6D8]">
+    <div class="container-shell">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow">{locale === 'ne' ? 'सेवाहरू' : 'Services'}</p>
+          <h2 class="display-title mt-4 text-espresso">{locale === 'ne' ? 'तालिम तथा परामर्श' : 'Training & Consulting'}</h2>
+          <p class="mt-4 max-w-2xl body-lead">{c.services.lead}</p>
+        </div>
+        <a href={p('/services/')} class="btn-outline-dark self-start">{t.ctaServices}</a>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {c.home.services.map((s, i) => (
+          <a href={s.href} class="group card flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-caramel/60 hover:shadow-lg">
+            <div class="relative overflow-hidden bg-[#DDD0C0]">
+              <img
+                src={['/images/highlights/coffee-education.jpeg','/images/highlights/latte-art.jpeg','/images/highlights/consulting.jpeg','/images/highlights/brewing.jpeg'][i] || '/images/portfolio/training.svg'}
+                alt={`${s.title} — Anupam Sapkota, Coffee Consultant & Educator`}
+                class="h-72 w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:h-80"
+                loading="lazy"
+                width="1200"
+                height="900"
+              />
+              <div class="absolute left-4 top-4">
+                <span class="inline-flex rounded-full bg-espresso/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-cream backdrop-blur-sm">
+                  {locale === 'ne' ? 'सेवा' : 'Service'}
+                </span>
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-serif text-2xl font-semibold leading-tight text-espresso transition-colors group-hover:text-coffee">{s.title}</h3>
+              <p class="mt-3 flex-1 text-sm leading-7 text-[#5A4D44]">{s.text}</p>
+              <div class="mt-6 flex items-center gap-2 text-sm font-semibold tracking-wide text-coffee">
+                <span>{t.learnMore}</span>
+                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-espresso text-cream">
+    <div class="container-shell">
+      <div class="max-w-3xl">
+        <p class="eyebrow eyebrow-on-dark">{locale === 'ne' ? 'पोर्टफोलियो' : 'Portfolio'}</p>
+        <h2 class="display-title mt-4 text-cream">{locale === 'ne' ? 'कामको झलक' : 'A Glimpse of the Work'}</h2>
+        <p class="mt-4 max-w-2xl text-lg leading-8 text-cream/72">{c.portfolio.lead}</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {c.home.featuredPortfolio.map((item) => (
+          <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-[#2A211C]">
+            <div class="overflow-hidden">
+              <img src={item.image} alt={item.alt} loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]" width="1200" height="900" />
+            </div>
+            <figcaption class="p-5">
+              <p class="text-xs uppercase tracking-[0.18em] text-caramel">{item.category}</p>
+              <p class="mt-2 font-serif text-2xl text-cream">{item.title}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="mt-10">
+        <a href={p('/portfolio/')} class="btn-outline">{t.ctaPortfolio} <span class="ml-2" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream" id="testimonials">
+    <div class="container-shell">
+      <div class="max-w-3xl">
+        <p class="eyebrow">{locale === 'ne' ? 'प्रशंसापत्र' : 'Testimonials'}</p>
+        <h2 class="display-title mt-4 text-espresso">{locale === 'ne' ? 'विद्यार्थी कथा' : 'Student Stories'}</h2>
+        <p class="mt-4 body-lead">{c.testimonials.lead}</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3" id="testimonial-grid">
+        {c.testimonials.items.map((item, index) => (
+          <blockquote class:list={["testimonial-card card group flex h-full flex-col overflow-hidden", index > 2 && "hidden"]} data-testimonial-card>
+            <div class="relative aspect-[4/4.8] overflow-hidden bg-[#D8CABB]">
+              <img src={(item as any).image || '/images/profile/student-placeholder.svg'} alt={`Portrait of ${item.name}`} class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" loading="lazy" width="600" height="750" />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-6">
+                <p class="font-serif text-5xl leading-none text-caramel/90">“</p>
+                <p class="mt-2 text-sm leading-7 text-cream/95 sm:text-[15px]">{item.quote}</p>
+              </div>
+            </div>
+            <footer class="flex flex-1 flex-col justify-between bg-[#FBF7F1] p-6">
+              <div>
+                <p class="font-semibold text-espresso">{item.name}</p>
+                <p class="mt-1 text-sm text-[#6A5D53]">{item.location}</p>
+              </div>
+              {item.pending && <p class="mt-3 text-xs italic text-[#7A6A5F]">{locale === 'ne' ? 'अनुमति/पुष्टि हुन बाँकी।' : 'Permission/confirmation pending.'}</p>}
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+      {c.testimonials.items.length > 3 && (
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <button type="button" id="testimonials-toggle" class="btn-outline-dark" aria-expanded="false" aria-controls="testimonial-grid" data-show-more={locale === 'ne' ? 'थप कथाहरू हेर्नुहोस्' : 'See more stories'} data-show-less={locale === 'ne' ? 'कम देखाउनुहोस्' : 'Show less'}>
+            {locale === 'ne' ? 'थप कथाहरू हेर्नुहोस्' : 'See more stories'}
+          </button>
+          <a href={p('/testimonials/')} class="inline-flex items-center text-sm font-semibold tracking-wide text-coffee underline decoration-caramel/50 underline-offset-4 hover:text-espresso">
+            {t.ctaStories} <span class="ml-2" aria-hidden="true">→</span>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+  <script>
+    const toggle = document.getElementById('testimonials-toggle');
+    const cards = Array.from(document.querySelectorAll('[data-testimonial-card]'));
+    toggle?.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      cards.forEach((card, index) => { if (index > 2) card.classList.toggle('hidden', expanded); });
+      toggle.textContent = expanded ? (toggle.dataset.showMore || 'See more') : (toggle.dataset.showLess || 'Show less');
+    });
+  </script>
+
+  <FaqSection locale={locale} />
+
+  <section class="relative overflow-hidden bg-coffee py-16 text-cream md:py-20">
+    <div class="grain absolute inset-0 opacity-20"></div>
+    <div class="container-shell relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      <div>
+        <p class="eyebrow text-[#F0D9BF]">{locale === 'ne' ? 'सहकार्य' : 'Collaboration'}</p>
+        <h2 class="mt-4 font-serif text-4xl leading-tight md:text-5xl">{locale === 'ne' ? 'कफीको भविष्य सँगै निर्माण गरौं।' : "Let's build the future of coffee together."}</h2>
+        <p class="mt-4 max-w-2xl text-cream/80">{c.contact.lead}</p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href={p('/contact/')} class="btn-primary">{t.ctaConsult}</a>
+        <a href={p('/contact/')} class="btn-outline">{t.ctaProject}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

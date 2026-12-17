@@ -1,0 +1,284 @@
+---
+import { site, nav, ui, getLocaleFromPath, switchLocalePath, type Locale } from '@/config/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: Locale;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const pathname = Astro.url.pathname;
+const locale = Astro.props.locale ?? getLocaleFromPath(pathname);
+const t = ui[locale];
+const corePaths = locale === 'ne'
+  ? ['/ne/', '/ne/services/', '/ne/portfolio/', '/ne/contact/']
+  : ['/', '/services/', '/portfolio/', '/contact/'];
+const primaryNav = nav[locale].filter((item) => corePaths.includes(item.href));
+const moreNav = nav[locale].filter((item) => !corePaths.includes(item.href));
+const { title, description, image = site.ogImage, noindex = false, jsonLd = [] } = Astro.props;
+const canonical = new URL(pathname, site.url).toString();
+const enUrl = new URL(switchLocalePath(pathname, 'en'), site.url).toString();
+const neUrl = new URL(switchLocalePath(pathname, 'ne'), site.url).toString();
+const ogImage = new URL(image, site.url).toString();
+const portrait = new URL('/images/profile/anupam-portrait.jfif', site.url).toString();
+const sameAs = Object.values(site.socials).filter(Boolean);
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}/#person`,
+  name: site.name,
+  jobTitle: site.title,
+  description: site.description,
+  url: site.url,
+  image: portrait,
+  address: { '@type': 'PostalAddress', addressCountry: 'NP', addressLocality: 'Nepal' },
+  areaServed: ['Nepal', 'International'],
+  knowsAbout: ['Barista Training', 'Coffee Education', 'Cafe Consulting', 'Latte Art', 'Coffee Brewing', 'Workforce Development'],
+  ...(sameAs.length ? { sameAs } : {})
+};
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
+  name: `${site.name} - ${site.title}`,
+  url: site.url,
+  logo: new URL('/images/logo.jpeg', site.url).toString(),
+  founder: { '@id': `${site.url}/#person` },
+  ...(sameAs.length ? { sameAs } : {}),
+  ...(site.phone ? { contactPoint: { '@type': 'ContactPoint', telephone: site.phone, contactType: 'customer service', areaServed: ['NP'], availableLanguage: ['en', 'ne'] } } : {}),
+  address: { '@type': 'PostalAddress', addressCountry: 'NP', addressLocality: 'Nepal' }
+};
+const businessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#services`,
+  name: `${site.name} - ${site.title}`,
+  url: site.url,
+  description: site.description,
+  areaServed: ['Nepal', 'International'],
+  serviceType: ['Coffee Training', 'Barista Training', 'Cafe Consulting', 'Coffee Education', 'Workforce Development'],
+  provider: { '@id': `${site.url}/#person` }
+};
+const segments = pathname.split('/').filter(Boolean);
+const isHome = pathname === '/' || pathname === '/ne/' || pathname === '';
+const homeUrl = locale === 'ne' ? `${site.url}/ne/` : `${site.url}/`;
+const crumbs = [{ name: locale === 'ne' ? 'गृहपृष्ठ' : 'Home', url: homeUrl }];
+if (!isHome && !noindex) {
+  let crumbUrl = homeUrl;
+  const parts = locale === 'ne' ? segments.slice(1) : segments;
+  parts.forEach((part) => {
+    crumbUrl += `${part}/`;
+    crumbs.push({ name: part.replace(/-/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()), url: crumbUrl });
+  });
+}
+const breadcrumbJsonLd = crumbs.length > 1 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  '@id': `${canonical}#breadcrumb`,
+  itemListElement: crumbs.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, name: crumb.name, item: crumb.url }))
+} : null;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="ne" href={neUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={locale === 'ne' ? 'ne_NP' : 'en_US'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.title}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={`${site.name}, ${site.title}`} />
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
+    <meta name="theme-color" content="#211B17" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/cormorant-garamond-latin-500-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={locale === 'ne' ? '/fonts/noto-serif-devanagari-devanagari-500-700.woff2' : '/fonts/source-sans-3-latin-400-700.woff2'} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(businessJsonLd)} />
+    {breadcrumbJsonLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />}
+    {jsonLd.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </head>
+  <body class="min-h-screen bg-cream text-ink antialiased">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded bg-caramel focus:px-4 focus:py-2 focus:text-espresso" href="#main">Skip to content</a>
+    <header class="site-header sticky top-0 z-50 border-b border-white/10 bg-espresso/95 text-cream backdrop-blur">
+      <div class="header-inner container-shell flex items-center justify-between gap-4 py-4">
+        <a href={locale === 'ne' ? '/ne/' : '/'} class="inline-flex items-center" aria-label={site.name}>
+          <img src="/images/logo.jpeg" alt={`${site.name} logo`} class="logo-img h-11 w-11 object-contain" width="44" height="44" loading="eager" />
+        </a>
+        <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          {primaryNav.map((item) => (
+            <a href={item.href} class:list={["text-sm tracking-wide transition hover:text-caramel", pathname === item.href ? 'text-caramel' : 'text-cream/85']}>{item.label}</a>
+          ))}
+          <div class="relative">
+            <button id="more-toggle" type="button" aria-expanded="false" aria-controls="more-menu" class="inline-flex items-center gap-1.5 text-sm tracking-wide text-cream/85 transition hover:text-caramel">
+              {locale === 'ne' ? 'अधिक' : 'More'}
+              <svg id="more-chevron" class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z" clip-rule="evenodd" /></svg>
+            </button>
+            <div id="more-menu" class="pointer-events-none absolute right-0 top-full z-50 mt-3 w-56 scale-95 rounded-xl border border-white/10 bg-espresso p-2 opacity-0 shadow-soft transition duration-200" aria-hidden="true" inert>
+              {moreNav.map((item) => (
+                <a href={item.href} class:list={["block rounded-lg px-3 py-2.5 text-sm transition hover:bg-white/5", pathname === item.href ? 'text-caramel' : 'text-cream/85']}>{item.label}</a>
+              ))}
+            </div>
+          </div>
+        </nav>
+        <div class="hidden items-center gap-4 lg:flex">
+          <div class="flex items-center rounded-full border border-white/15 p-1 text-xs font-semibold" aria-label={t.language}>
+            <a href={switchLocalePath(pathname, 'en')} class:list={["rounded-full px-3 py-1.5 transition", locale === 'en' ? 'bg-caramel text-espresso' : 'text-cream/80 hover:text-cream']}>EN</a>
+            <a href={switchLocalePath(pathname, 'ne')} class:list={["rounded-full px-3 py-1.5 transition", locale === 'ne' ? 'bg-caramel text-espresso' : 'text-cream/80 hover:text-cream']}>ने</a>
+          </div>
+          <a href={locale === 'ne' ? '/ne/contact/' : '/contact/'} class="btn-primary">{t.ctaPrimary}</a>
+        </div>
+        <button id="menu-toggle" class="inline-flex items-center rounded-full border border-white/20 px-4 py-2 text-sm lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label={t.menu}>
+          {t.menu}
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden border-t border-white/10 bg-espresso lg:hidden">
+        <nav class="container-shell flex flex-col gap-1 py-4" aria-label="Mobile">
+          {nav[locale].map((item) => (
+            <a href={item.href} class:list={["rounded-lg px-2 py-2.5 text-sm", pathname === item.href ? 'bg-white/5 text-caramel' : 'text-cream/90 hover:bg-white/5']}>{item.label}</a>
+          ))}
+          <div class="mt-3 flex items-center gap-2 px-2">
+            <span class="text-xs uppercase tracking-wider text-cream/60">{t.language}:</span>
+            <a href={switchLocalePath(pathname, 'en')} class:list={["rounded-full px-3 py-1.5 text-xs font-semibold", locale === 'en' ? 'bg-caramel text-espresso' : 'border border-white/20 text-cream']}>EN</a>
+            <a href={switchLocalePath(pathname, 'ne')} class:list={["rounded-full px-3 py-1.5 text-xs font-semibold", locale === 'ne' ? 'bg-caramel text-espresso' : 'border border-white/20 text-cream']}>नेपाली</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="bg-espresso text-cream">
+      <div class="container-shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
+        <div class="lg:col-span-2">
+          <p class="font-serif text-3xl text-cream">{site.name}</p>
+          <p class="mt-2 text-sm uppercase tracking-[0.2em] text-caramel">{t.eyebrow}</p>
+          <p class="mt-5 max-w-md text-base leading-7 text-cream/75">{t.footerNote}</p>
+          <p class="mt-6 text-sm text-cream/65">{site.locationLabel}</p>
+          <div class="mt-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-caramel">{locale === 'ne' ? 'सामाजिक सञ्जाल' : 'Social Media'}</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              {site.socials.instagram ? (
+                <a class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-cream/80 transition hover:border-caramel hover:text-caramel" href={site.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+                </a>
+              ) : null}
+              {site.socials.facebook ? (
+                <a class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-cream/80 transition hover:border-caramel hover:text-caramel" href={site.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20A10 10 0 0 0 22 12.06Z"/></svg>
+                </a>
+              ) : null}
+              {site.socials.tiktok ? (
+                <a class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-cream/80 transition hover:border-caramel hover:text-caramel" href={site.socials.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.72 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+              ) : null}
+              {site.socials.linkedin ? (
+                <a class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-cream/80 transition hover:border-caramel hover:text-caramel" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12ZM5.6 9.75h2.68V19H5.6V9.75Zm4.36 0h2.57v1.26h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.23 1.8 3.23 4.14V19h-2.68v-4.66c0-1.11-.02-2.54-1.55-2.54-1.56 0-1.8 1.21-1.8 2.46V19H9.96V9.75Z"/></svg>
+                </a>
+              ) : null}
+              {site.socials.youtube ? (
+                <a class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-cream/80 transition hover:border-caramel hover:text-caramel" href={site.socials.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M23 12.3c0-2.3-.2-3.9-.5-5.1a2.8 2.8 0 0 0-2-1.9c-1.2-.3-3.4-.5-8.5-.5s-7.3.2-8.5.5a2.8 2.8 0 0 0-2 1.9c-.3 1.2-.5 2.8-.5 5.1s.2 3.9.5 5.1a2.8 2.8 0 0 0 2 1.9c1.2.3 3.4.5 8.5.5s7.3-.2 8.5-.5a2.8 2.8 0 0 0 2-1.9c.3-1.2.5-2.8.5-5.1ZM9.8 15.5v-6.4l5.7 3.2-5.7 3.2Z"/></svg>
+                </a>
+              ) : null}
+              {!site.socials.instagram && !site.socials.facebook && !site.socials.tiktok && !site.socials.linkedin && !site.socials.youtube && (
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-caramel/30 bg-white/5" title={site.name}>
+                  <img src="/favicon.svg" alt="" class="h-6 w-6" width="24" height="24" loading="lazy" />
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-caramel">Navigation</p>
+          <ul class="mt-4 space-y-2">
+            {nav[locale].map((item) => (
+              <li><a href={item.href} class="text-sm text-cream/78 transition hover:text-caramel">{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-caramel">{t.directContact}</p>
+          <ul class="mt-4 space-y-2 text-sm text-cream/78">
+            {site.email ? <li><a class="hover:text-caramel" href={`mailto:${site.email}`}>{site.email}</a></li> : <li class="text-cream/55">{t.notPublished}</li>}
+            {site.phone ? <li><a class="hover:text-caramel" href={`tel:${site.phone}`}>{site.phoneDisplay || site.phone}</a></li> : null}
+            {site.whatsapp ? <li><a class="hover:text-caramel" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></li> : null}
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="container-shell flex flex-col gap-2 py-5 text-xs text-cream/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {site.name}. {t.rights}</p>
+          <p>{site.domain}</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        menu?.classList.toggle('hidden', open);
+      });
+
+      const header = document.querySelector('.site-header');
+      const updateHeader = () => header?.classList.toggle('is-compact', window.scrollY > 40);
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+
+      const moreToggle = document.getElementById('more-toggle');
+      const moreMenu = document.getElementById('more-menu');
+      const moreChevron = document.getElementById('more-chevron');
+      const closeMore = () => {
+        moreToggle?.setAttribute('aria-expanded', 'false');
+        moreMenu?.setAttribute('aria-hidden', 'true');
+        moreMenu?.setAttribute('inert', '');
+        moreMenu?.classList.add('pointer-events-none', 'scale-95', 'opacity-0');
+        moreMenu?.classList.remove('pointer-events-auto', 'scale-100', 'opacity-100');
+        moreChevron?.classList.remove('rotate-180');
+      };
+      moreToggle?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (moreToggle.getAttribute('aria-expanded') === 'true') { closeMore(); return; }
+        moreToggle.setAttribute('aria-expanded', 'true');
+        moreMenu?.setAttribute('aria-hidden', 'false');
+        moreMenu?.removeAttribute('inert');
+        moreMenu?.classList.remove('pointer-events-none', 'scale-95', 'opacity-0');
+        moreMenu?.classList.add('pointer-events-auto', 'scale-100', 'opacity-100');
+        moreChevron?.classList.add('rotate-180');
+      });
+      document.addEventListener('click', (event) => {
+        if (event.target instanceof Node && !moreMenu?.contains(event.target) && !moreToggle?.contains(event.target)) closeMore();
+      });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMore(); });
+    </script>
+  </body>
+</html>

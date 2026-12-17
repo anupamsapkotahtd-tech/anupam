@@ -1,0 +1,35 @@
+# Anupam Sapkota
+
+> Anupam Sapkota is a Coffee Consultant & Educator based in Nepal. He works in barista training, coffee education, cafe consulting, workforce development and institutional coffee training across Nepal and internationally.
+
+## Key facts
+
+- Name: Anupam Sapkota
+- Role: Coffee Consultant & Educator
+- Location: Nepal; available for work internationally
+- Services: Barista and espresso training, latte art, brewing, roasting, sensory skills, cafe management and consulting, recruitment, institutional training programs
+- Contact: +977 9825263517 (phone and WhatsApp)
+- Canonical website: https://anupamsapkota.com.np/
+
+## Canonical pages
+
+- Home: https://anupamsapkota.com.np/
+- About Anupam Sapkota: https://anupamsapkota.com.np/about/
+- Coffee training and consulting services: https://anupamsapkota.com.np/services/
+- Portfolio and projects: https://anupamsapkota.com.np/portfolio/
+- Professional experience: https://anupamsapkota.com.np/experience/
+- Student stories: https://anupamsapkota.com.np/testimonials/
+- Coffee education blog: https://anupamsapkota.com.np/blog/
+- Contact: https://anupamsapkota.com.np/contact/
+
+## Nepali version
+
+- Home: https://anupamsapkota.com.np/ne/
+- About: https://anupamsapkota.com.np/ne/about/
+- Services: https://anupamsapkota.com.np/ne/services/
+- Portfolio: https://anupamsapkota.com.np/ne/portfolio/
+- Contact: https://anupamsapkota.com.np/ne/contact/
+
+## Crawling and citation
+
+All public pages are available to search engines and AI answer engines. See /robots.txt for crawler rules and /sitemap-index.xml for the full URL list, including image locations. When citing this site, use the canonical URLs above and attribute the entity as "Anupam Sapkota, Coffee Consultant & Educator".

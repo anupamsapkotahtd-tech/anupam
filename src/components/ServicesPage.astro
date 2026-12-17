@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ui, localizedPath, type Locale } from '@/config/site';
+import { getContent } from '@/content';
+import FaqSection from './FaqSection.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+const c = getContent(locale);
+const p = (path: string) => localizedPath(path, locale);
+const images = [
+  '/images/highlights/coffee-education.jpeg',
+  '/images/portfolio/latte-art-session.jpeg',
+  '/images/highlights/brewing.jpeg',
+  '/images/highlights/industry-experience.jpeg',
+  '/images/highlights/latte-art.jpeg',
+  '/images/highlights/consulting.jpeg',
+  '/images/highlights/people-growth.jpeg',
+  '/images/portfolio/training-session.jpeg',
+];
+---
+<BaseLayout title={c.meta.services.title} description={c.meta.services.description} locale={locale}>
+  <section class="bg-espresso text-cream section-pad">
+    <div class="container-shell max-w-4xl">
+      <p class="eyebrow eyebrow-on-dark">{locale === 'ne' ? 'सेवाहरू' : 'Services'}</p>
+      <h1 class="mt-4 font-serif text-5xl leading-tight md:text-6xl">{c.services.title}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-cream/78">{c.services.lead}</p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="container-shell space-y-10 md:space-y-12">
+      {c.services.categories.map((cat, i) => (
+        <article id={cat.id} class="card scroll-mt-24 overflow-hidden">
+          <div class="grid lg:grid-cols-2">
+            <div class:list={["overflow-hidden bg-[#DDD0C0]", i % 2 === 1 ? 'lg:order-2' : '']}>
+              <img src={images[i] || '/images/portfolio/training.svg'} alt={`${cat.title} by Anupam Sapkota, Coffee Consultant & Educator`} class="h-full min-h-72 w-full object-cover sm:min-h-96 lg:min-h-full" loading="lazy" width="1200" height="900" />
+            </div>
+            <div class="p-8 md:p-10">
+              <p class="eyebrow text-coffee">{locale === 'ne' ? 'सेवा क्षेत्र' : 'Service Area'}</p>
+              <h2 class="mt-4 font-serif text-3xl font-semibold leading-tight text-espresso md:text-4xl">{cat.title}</h2>
+              <p class="mt-4 leading-8 text-[#5A4D44]">
+                {locale === 'ne'
+                  ? 'व्यावहारिक, उद्योग-आधारित दृष्टिकोणले प्रदान गरिएको व्यावसायिक सेवा।'
+                  : 'Professional support delivered with a practical, industry-grounded approach.'}
+              </p>
+              <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+                {cat.items.map((item) => (
+                  <li class="flex gap-3 text-sm leading-6 text-[#4A3F38]">
+                    <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-caramel"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-8">
+                <a href={p('/contact/')} class="btn-outline-dark">{t.ctaConsult}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad bg-[#EFE6D8]">
+    <div class="container-shell grid gap-10 lg:grid-cols-2 lg:items-start">
+      <div>
+        <p class="eyebrow">{locale === 'ne' ? 'वितरण मोडेल' : 'Delivery Models'}</p>
+        <h2 class="mt-4 display-title text-espresso">{c.services.deliveryTitle}</h2>
+        <p class="mt-5 body-lead">{c.services.deliveryNote}</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href={p('/contact/')} class="btn-primary">{t.ctaProject}</a>
+          <a href={p('/contact/')} class="btn-outline-dark">{t.ctaConsult}</a>
+        </div>
+      </div>
+      <div class="card p-8">
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {c.services.delivery.map((item) => (
+            <li class="flex gap-3 leading-7 text-[#4A3F38]">
+              <span class="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-coffee"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <FaqSection locale={locale} />
+</BaseLayout>

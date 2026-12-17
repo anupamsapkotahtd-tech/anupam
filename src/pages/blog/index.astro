@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site, type Locale } from '@/config/site';
+import { getBlogPosts } from '@/content/blog';
+import { getContent } from '@/content';
+import FaqSection from '@/components/FaqSection.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = getContent(locale);
+const posts = getBlogPosts(locale);
+const base = locale === 'ne' ? `${site.url}/ne/blog/` : `${site.url}/blog/`;
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${base}#articles`,
+  name: locale === 'ne' ? 'अनुपम सापकोटाको कफी शिक्षा लेखहरू' : 'Coffee education articles by Anupam Sapkota',
+  numberOfItems: posts.length,
+  itemListElement: posts.map((post, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: post.title,
+    url: new URL(`${post.slug}/`, base).toString()
+  }))
+};
+---
+<BaseLayout title={c.meta.blog.title} description={c.meta.blog.description} locale={locale} jsonLd={[itemListJsonLd]}>
+  <section class="bg-espresso text-cream section-pad">
+    <div class="container-shell max-w-4xl">
+      <p class="eyebrow eyebrow-on-dark">{locale === 'ne' ? 'ब्लग' : 'Blog'}</p>
+      <h1 class="mt-4 font-serif text-5xl leading-tight md:text-6xl">{locale === 'ne' ? 'अनुपम सापकोटाको कफी शिक्षा ब्लग' : 'Coffee Education Blog by Anupam Sapkota'}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-cream/78">{locale === 'ne' ? 'बारिस्टा तालिम, लाते आर्ट, क्याफे सञ्चालन र कार्यबल विकासका व्यावहारिक लेखहरू।' : 'Practical articles on barista training, latte art, cafe operations and workforce development from Anupam Sapkota’s coffee education work.'}</p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="container-shell grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <article class="card group flex flex-col overflow-hidden">
+          <a href={`${locale === 'ne' ? '/ne' : ''}/blog/${post.slug}/`} class="block overflow-hidden bg-[#DDD0C0]">
+            <img src={post.image} alt={post.alt} class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" width="1200" height="750" />
+          </a>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-coffee">{post.category}</p>
+            <h2 class="mt-3 font-serif text-2xl leading-tight text-espresso">
+              <a href={`${locale === 'ne' ? '/ne' : ''}/blog/${post.slug}/`} class="hover:text-coffee">{post.title}</a>
+            </h2>
+            <p class="mt-3 flex-1 leading-7 text-[#5A4D44]">{post.excerpt}</p>
+            <p class="mt-5 text-xs text-[#7A6A5F]">{post.date} · {post.read}</p>
+            <a href={`${locale === 'ne' ? '/ne' : ''}/blog/${post.slug}/`} class="mt-4 inline-flex items-center text-sm font-semibold text-coffee">
+              {locale === 'ne' ? 'लेख पढ्नुहोस्' : 'Read article'} <span class="ml-2" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <FaqSection locale={locale} topic="blog" />
+</BaseLayout>

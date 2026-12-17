@@ -1,0 +1,13 @@
+---
+import PortfolioDetailPage from '@/components/PortfolioDetailPage.astro';
+import { ne } from '@/content/ne';
+
+export function getStaticPaths() {
+  return (ne.portfolio.items as any[]).map((item) => ({
+    params: { slug: item.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+<PortfolioDetailPage locale="ne" slug={slug as string} />

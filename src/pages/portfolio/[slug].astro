@@ -1,0 +1,13 @@
+---
+import PortfolioDetailPage from '@/components/PortfolioDetailPage.astro';
+import { en } from '@/content/en';
+
+export function getStaticPaths() {
+  return (en.portfolio.items as any[]).map((item) => ({
+    params: { slug: item.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+<PortfolioDetailPage locale="en" slug={slug as string} />

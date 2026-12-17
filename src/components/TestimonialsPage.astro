@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ui, localizedPath, type Locale } from '@/config/site';
+import { getContent } from '@/content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+const c = getContent(locale);
+const p = (path: string) => localizedPath(path, locale);
+---
+<BaseLayout title={c.meta.testimonials.title} description={c.meta.testimonials.description} locale={locale}>
+  <section class="bg-espresso text-cream section-pad">
+    <div class="container-shell max-w-4xl">
+      <p class="eyebrow eyebrow-on-dark">{locale === 'ne' ? 'प्रशंसापत्र' : 'Testimonials'}</p>
+      <h1 class="mt-4 font-serif text-5xl leading-tight md:text-6xl">{c.testimonials.title}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-cream/78">{c.testimonials.lead}</p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="container-shell">
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {c.testimonials.items.map((item) => (
+          <blockquote class="card group flex h-full flex-col overflow-hidden">
+            <div class="relative aspect-[4/4.8] overflow-hidden bg-[#D8CABB]">
+              <img src={(item as any).image || '/images/profile/student-placeholder.svg'} alt={`Portrait of ${item.name}`} class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" loading="lazy" width="600" height="750" />
+              <div class="absolute inset-x-0 bottom-0 p-6">
+                <p class="font-serif text-5xl leading-none text-caramel/90">“</p>
+                <p class="mt-2 text-sm leading-7 text-cream/95 sm:text-[15px]">{item.quote}</p>
+              </div>
+            </div>
+            <footer class="flex flex-1 flex-col justify-between bg-[#FBF7F1] p-6">
+              <div>
+                <p class="font-semibold text-espresso">{item.name}</p>
+                <p class="mt-1 text-sm text-[#6A5D53]">{item.location}</p>
+                {item.pending && <p class="mt-2 text-xs italic text-[#7A6A5F]">{locale === 'ne' ? 'अनुमति/पुष्टि हुन बाँकी।' : 'Permission/confirmation pending.'}</p>}
+                {item.note && <p class="mt-2 text-xs leading-5 text-[#7A6A5F]">{item.note}</p>}
+              </div>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+      <div class="mt-12 rounded-2xl bg-[#EFE6D8] p-8 md:p-10">
+        <h2 class="font-serif text-3xl text-espresso">{locale === 'ne' ? 'तपाईंको पनि कथा हुन सक्छ।' : 'Your story could be next.'}</h2>
+        <p class="mt-3 max-w-2xl leading-7 text-[#5A4D44]">{locale === 'ne' ? 'व्यावसायिक कफी सीप, तालिम वा परामर्शका लागि सम्पर्क गर्नुहोस्।' : 'Get in touch for professional coffee skills, training, or consulting support.'}</p>
+        <a href={p('/contact/')} class="btn-primary mt-6">{t.ctaPrimary}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

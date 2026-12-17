@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#2A211C"/>
+      <stop offset="100%" stop-color="#704A32"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="980" cy="170" r="220" fill="none" stroke="#C9A078" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="980" cy="170" r="160" fill="none" stroke="#C9A078" stroke-opacity="0.18" stroke-width="2"/>
+  <text x="90" y="250" font-family="Georgia,serif" font-size="86" fill="#F4EDE2">Anupam Sapkota</text>
+  <text x="92" y="325" font-family="Arial,sans-serif" font-size="34" fill="#C9A078" letter-spacing="6">COFFEE CONSULTANT &amp; EDUCATOR</text>
+  <text x="92" y="420" font-family="Georgia,serif" font-size="42" fill="#E8D9C8">Building Skills. Empowering People.</text>
+  <text x="92" y="475" font-family="Georgia,serif" font-size="42" fill="#E8D9C8">Transforming Coffee Businesses.</text>
+  <text x="92" y="560" font-family="Arial,sans-serif" font-size="24" fill="#D8CABB" letter-spacing="3">NEPAL | INTERNATIONAL COFFEE EDUCATION | CONSULTING</text>
+</svg>

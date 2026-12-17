@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0.3" y1="0" y2="1">
+      <stop offset="0%" stop-color="#704A32"/>
+      <stop offset="100%" stop-color="#211B17"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="380" rx="210" ry="240" fill="#C9A078" fill-opacity="0.18"/>
+  <circle cx="400" cy="340" r="130" fill="#E8D9C8" fill-opacity="0.18"/>
+  <path d="M220 860 C260 700 340 650 400 650 C460 650 540 700 580 860 Z" fill="#E8D9C8" fill-opacity="0.16"/>
+  <text x="400" y="930" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#F4EDE2">Anupam Sapkota</text>
+  <text x="400" y="968" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#C9A078" letter-spacing="5">PROFESSIONAL PORTRAIT</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Georgia,serif" font-size="120" fill="#F4EDE2" fill-opacity="0.2">AS</text>
+</svg>

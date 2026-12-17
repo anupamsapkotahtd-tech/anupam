@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/config/site';
+---
+<BaseLayout title={`Page not found | ${site.name}`} description="The page you are looking for could not be found." locale="en" noindex={true}>
+  <section class="section-pad bg-cream">
+    <div class="container-shell max-w-2xl text-center">
+      <p class="eyebrow">404</p>
+      <h1 class="mt-4 font-serif text-5xl text-espresso">Page not found</h1>
+      <p class="mt-5 body-lead">The page you’re looking for doesn’t exist or has moved.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="/" class="btn-primary">Go home</a>
+        <a href="/ne/" class="btn-outline-dark">नेपाली गृहपृष्ठ</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

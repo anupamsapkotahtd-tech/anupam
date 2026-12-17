@@ -1,0 +1,46 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --espresso: #211B17;
+  --coffee: #704A32;
+  --caramel: #C9A078;
+  --cream: #F4EDE2;
+  --sand: #E8D9C8;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Source Sans 3", "Noto Sans Devanagari", system-ui, sans-serif;
+  background: var(--cream);
+  color: #2A211C;
+}
+h1,h2,h3,h4,.font-serif {
+  font-family: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+}
+::selection { background: #C9A078; color: #211B17; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #C9A078;
+  outline-offset: 2px;
+}
+.section-pad { @apply py-16 md:py-24; }
+.container-shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8; }
+.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.24em]; color: #8A5A32; }
+.eyebrow-on-dark { color: #C9A078; }
+.site-header .header-inner { transition: padding 300ms ease; }
+.site-header .logo-img { transition: width 300ms ease, height 300ms ease; }
+.site-header.is-compact .header-inner { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.site-header.is-compact .logo-img { width: 2.25rem; height: 2.25rem; }
+.display-title { @apply font-serif text-4xl leading-tight md:text-5xl lg:text-6xl; }
+.body-lead { @apply text-base leading-8 text-[#4A3F38] md:text-lg; }
+.card { @apply rounded-2xl border border-[#D8CABB] bg-[#FBF7F1] shadow-soft; }
+.btn-primary { @apply inline-flex max-w-full items-center justify-center rounded-full bg-caramel px-6 py-3 text-center text-sm font-semibold leading-snug tracking-wide text-espresso transition hover:bg-[#D8B58E]; }
+.btn-outline { @apply inline-flex max-w-full items-center justify-center rounded-full border border-caramel/70 px-6 py-3 text-center text-sm font-semibold leading-snug tracking-wide text-cream transition hover:bg-caramel hover:text-espresso; }
+.btn-outline-dark { @apply inline-flex max-w-full items-center justify-center rounded-full border border-espresso/30 px-6 py-3 text-center text-sm font-semibold leading-snug tracking-wide text-espresso transition hover:bg-espresso hover:text-cream; }
+.grain {
+  background-image: radial-gradient(rgba(244,237,226,0.08) 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+}

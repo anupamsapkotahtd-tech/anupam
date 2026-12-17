@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3F2D24"/><stop offset="100%" stop-color="#211B17"/></linearGradient></defs>
+  <rect width="800" height="520" fill="url(#g)"/>
+  <circle cx="250" cy="240" r="70" fill="#C9A078" fill-opacity="0.2"/>
+  <circle cx="430" cy="220" r="90" fill="#C9A078" fill-opacity="0.16"/>
+  <circle cx="600" cy="240" r="70" fill="#C9A078" fill-opacity="0.2"/>
+  <text x="60" y="430" font-family="Georgia,serif" font-size="54" fill="#F4EDE2">People &amp; Business Growth</text>
+  <text x="62" y="470" font-family="Arial,sans-serif" font-size="18" fill="#C9A078" letter-spacing="5">ANUPAM SAPKOTA</text>
+</svg>

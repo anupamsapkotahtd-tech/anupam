@@ -1,0 +1,173 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site, ui, type Locale } from '@/config/site';
+import { getContent } from '@/content';
+import FaqSection from './FaqSection.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+const c = getContent(locale);
+const hasDirectContact = Boolean(site.email || site.phone || site.whatsapp);
+---
+<BaseLayout title={c.meta.contact.title} description={c.meta.contact.description} locale={locale}>
+  <section class="bg-espresso text-cream section-pad">
+    <div class="container-shell max-w-4xl">
+      <p class="eyebrow eyebrow-on-dark">{locale === 'ne' ? 'सम्पर्क' : 'Contact'}</p>
+      <h1 class="mt-4 font-serif text-5xl leading-tight md:text-6xl">{c.contact.title}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-cream/78">{c.contact.lead}</p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="container-shell grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="eyebrow">{t.directContact}</p>
+        <h2 class="mt-4 font-serif text-4xl text-espresso">{locale === 'ne' ? 'सम्पर्कमा रहौं' : 'Let’s connect'}</h2>
+        <p class="mt-4 leading-7 text-[#5A4D44]">{t.contactIntro}</p>
+
+        <div class="mt-8 space-y-4">
+          {site.phone && (
+            <a href={`tel:${site.phone}`} class="card flex items-center gap-4 p-5 transition hover:border-caramel/60">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-espresso text-caramel">☎</span>
+              <span>
+                <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-coffee">{t.call}</span>
+                <span class="mt-1 block text-espresso">{site.phoneDisplay || site.phone}</span>
+              </span>
+            </a>
+          )}
+          {site.whatsapp && (
+            <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="card flex items-center gap-4 p-5 transition hover:border-caramel/60">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-espresso text-caramel">💬</span>
+              <span>
+                <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-coffee">{t.whatsapp}</span>
+                <span class="mt-1 block text-espresso">WhatsApp</span>
+              </span>
+            </a>
+          )}
+          {site.email && (
+            <a href={`mailto:${site.email}`} class="card flex items-center gap-4 p-5 transition hover:border-caramel/60">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-espresso text-caramel">✉</span>
+              <span>
+                <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-coffee">{t.email}</span>
+                <span class="mt-1 block break-all text-espresso">{site.email}</span>
+              </span>
+            </a>
+          )}
+          {!hasDirectContact && (
+            <div class="card border-dashed p-6 text-sm leading-7 text-[#6A5D53]">
+              {t.notPublished}
+            </div>
+          )}
+        </div>
+
+        <div class="mt-10 rounded-2xl bg-[#EFE6D8] p-7">
+          <p class="eyebrow text-coffee">{c.contact.collaborateTitle}</p>
+          <p class="mt-4 leading-7 text-[#4A3F38]">{c.contact.collaborateText}</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="card p-7 md:p-8">
+          <p class="eyebrow text-coffee">{locale === 'ne' ? 'सोधपुछ फारम' : 'Enquiry form'}</p>
+          <h2 class="mt-3 font-serif text-3xl text-espresso">{locale === 'ne' ? 'सन्देश पठाउनुहोस्' : 'Send a message'}</h2>
+          <form id="contact-form" class="mt-8 space-y-5" novalidate>
+            <input type="hidden" name="access_key" value={site.form.web3formsKey} />
+            <input type="hidden" name="subject" value="New website enquiry - Anupam Sapkota" />
+            <input type="hidden" name="from_name" value="Anupam Sapkota Website" />
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+            <div class="grid gap-5 md:grid-cols-2">
+              <div>
+                <label for="name" class="mb-2 block text-sm font-medium text-espresso">{t.formName} *</label>
+                <input id="name" name="name" required autocomplete="name" class="w-full rounded-xl border border-[#CDBBA7] bg-cream px-4 py-3 text-espresso placeholder:text-[#8A7A6E] focus:border-caramel" placeholder={t.formName} />
+              </div>
+              <div>
+                <label for="email" class="mb-2 block text-sm font-medium text-espresso">{t.formEmail} *</label>
+                <input id="email" name="email" type="email" required autocomplete="email" class="w-full rounded-xl border border-[#CDBBA7] bg-cream px-4 py-3 text-espresso placeholder:text-[#8A7A6E] focus:border-caramel" placeholder="name@example.com" />
+              </div>
+            </div>
+            <div class="grid gap-5 md:grid-cols-2">
+              <div>
+                <label for="phone" class="mb-2 block text-sm font-medium text-espresso">{t.formPhone}</label>
+                <input id="phone" name="phone" autocomplete="tel" class="w-full rounded-xl border border-[#CDBBA7] bg-cream px-4 py-3 text-espresso placeholder:text-[#8A7A6E] focus:border-caramel" placeholder="+977..." />
+              </div>
+              <div>
+                <label for="enquiry_type" class="mb-2 block text-sm font-medium text-espresso">{t.formType} *</label>
+                <select id="enquiry_type" name="enquiry_type" required class="w-full rounded-xl border border-[#CDBBA7] bg-cream px-4 py-3 text-espresso focus:border-caramel">
+                  <option value="">{locale === 'ne' ? 'छान्नुहोस्...' : 'Select...'}</option>
+                  {c.contact.reasons.map((r) => <option value={r}>{r}</option>)}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="message" class="mb-2 block text-sm font-medium text-espresso">{t.formMessage} *</label>
+              <textarea id="message" name="message" required rows="6" class="w-full rounded-xl border border-[#CDBBA7] bg-cream px-4 py-3 text-espresso placeholder:text-[#8A7A6E] focus:border-caramel" placeholder={locale === 'ne' ? 'तपाईंको आवश्यकता बारे लेख्नुहोस्...' : 'Tell us about your training or consulting needs...'}></textarea>
+            </div>
+            <p class="text-xs leading-6 text-[#6A5D53]">{t.formPrivacy}</p>
+            <div class="flex flex-wrap items-center gap-4">
+              <button type="submit" id="submit-btn" class="btn-primary">{t.formSubmit}</button>
+              {site.whatsapp && (
+                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="btn-outline-dark">
+                  {t.whatsapp}
+                </a>
+              )}
+              <p id="form-status" class="text-sm" role="status" aria-live="polite"></p>
+            </div>
+            {!site.form.web3formsKey && (
+              <p class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-6 text-amber-900">
+                {locale === 'ne'
+                  ? 'फारम सक्रिय गर्न Web3Forms access key सेट गर्नुहोस् (PUBLIC_WEB3FORMS_KEY)। त्यसअघि सिधै WhatsApp/इमेल प्रयोग गर्नुहोस्।'
+                  : 'Set a Web3Forms access key (PUBLIC_WEB3FORMS_KEY) to activate form delivery. Until then, please use direct WhatsApp/email.'}
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ successMsg: t.formSuccess, errorMsg: t.formError, sendingMsg: t.formSending, submitMsg: t.formSubmit }}>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    const btn = document.getElementById('submit-btn');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const type = String(fd.get('enquiry_type') || '').trim();
+      const message = String(fd.get('message') || '').trim();
+      const key = String(fd.get('access_key') || '').trim();
+      if (!name || !email || !type || !message) {
+        status.textContent = errorMsg;
+        status.className = 'text-sm text-red-700';
+        return;
+      }
+      if (!key) {
+        status.textContent = errorMsg;
+        status.className = 'text-sm text-red-700';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = sendingMsg;
+      status.textContent = '';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data.success) {
+          status.textContent = successMsg;
+          status.className = 'text-sm text-green-800';
+          form.reset();
+        } else {
+          throw new Error('submit failed');
+        }
+      } catch {
+        status.textContent = errorMsg;
+        status.className = 'text-sm text-red-700';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = submitMsg;
+      }
+    });
+  </script>
+  <FaqSection locale={locale} />
+</BaseLayout>

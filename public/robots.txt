@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anupamsapkota.com.np/sitemap-index.xml
+
+# Answer engines and AI crawlers may index all public pages.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /

@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site, ui, localizedPath, type Locale } from '@/config/site';
+import { getContent } from '@/content';
+
+interface Props { locale: Locale; slug: string }
+const { locale, slug } = Astro.props;
+const t = ui[locale];
+const c = getContent(locale);
+const p = (path: string) => localizedPath(path, locale);
+const items = c.portfolio.items as any[];
+const item = items.find((i) => i.slug === slug);
+if (!item) {
+  throw new Error(`Portfolio item not found: ${slug}`);
+}
+const others = items.filter((i) => i.slug !== slug).slice(0, 3);
+---
+<BaseLayout title={`${item.title} | ${site.name}`} description={item.excerpt || c.meta.portfolio.description} locale={locale} image={item.image}>
+  <article>
+    <section class="bg-espresso text-cream section-pad">
+      <div class="container-shell max-w-5xl">
+        <a href={p('/portfolio/')} class="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-caramel/90 hover:text-caramel">
+          <span aria-hidden="true">←</span> {locale === 'ne' ? 'पोर्टफोलियोमा फर्कनुहोस्' : 'Back to Portfolio'}
+        </a>
+        <p class="eyebrow eyebrow-on-dark mt-8">{item.category}</p>
+        <h1 class="mt-4 font-serif text-4xl leading-tight md:text-5xl lg:text-6xl">{item.title}</h1>
+        <p class="mt-6 max-w-3xl text-lg leading-8 text-cream/78">{item.excerpt}</p>
+      </div>
+    </section>
+
+    <section class="bg-cream pb-10 pt-10 md:pt-14">
+      <div class="container-shell max-w-5xl">
+        <div class="overflow-hidden rounded-2xl border border-[#D8CABB] bg-[#DDD0C0] shadow-soft">
+          <img src={item.image} alt={item.alt} class="aspect-[16/9] w-full object-cover" loading="eager" width="1200" height="900" />
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-cream pb-16 md:pb-24">
+      <div class="container-shell grid max-w-5xl gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <div class="space-y-6">
+            {(item.body || [item.excerpt]).map((para: string) => (
+              <p class="text-base leading-8 text-[#4A3F38] md:text-lg">{para}</p>
+            ))}
+          </div>
+          <div class="mt-10 rounded-2xl bg-[#EFE6D8] p-7">
+            <p class="font-serif text-2xl text-espresso">{locale === 'ne' ? 'तालिम वा परामर्श चाहिन्छ?' : 'Need training or consulting?'}</p>
+            <p class="mt-3 leading-7 text-[#5A4D44]">{locale === 'ne' ? 'तपाईंको लक्ष्यअनुसार व्यावसायिक कफी तालिम वा परामर्शका लागि सम्पर्क गर्नुहोस्।' : 'Get in touch for professional coffee training or consulting tailored to your goals.'}</p>
+            <a href={p('/contact/')} class="btn-primary mt-5">{t.ctaPrimary}</a>
+          </div>
+        </div>
+        <aside class="lg:col-span-4">
+          <div class="card p-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-coffee">{locale === 'ne' ? 'विवरण' : 'Details'}</p>
+            <dl class="mt-4 space-y-4 text-sm">
+              <div>
+                <dt class="text-[#7A6A5F]">{locale === 'ne' ? 'श्रेणी' : 'Category'}</dt>
+                <dd class="mt-1 font-medium text-espresso">{item.category}</dd>
+              </div>
+              <div>
+                <dt class="text-[#7A6A5F]">{locale === 'ne' ? 'द्वारा' : 'By'}</dt>
+                <dd class="mt-1 font-medium text-espresso">{site.name}</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </article>
+
+  <section class="section-pad bg-[#EFE6D8]">
+    <div class="container-shell">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">{locale === 'ne' ? 'थप हेर्नुहोस्' : 'More'}</p>
+          <h2 class="mt-4 font-serif text-4xl text-espresso">{locale === 'ne' ? 'सम्बन्धित पोर्टफोलियो' : 'More from Portfolio'}</h2>
+        </div>
+        <a href={p('/portfolio/')} class="hidden text-sm font-semibold tracking-wide text-coffee underline decoration-caramel/50 underline-offset-4 hover:text-espresso sm:inline-flex">{locale === 'ne' ? 'सबै हेर्नुहोस्' : 'View all'}</a>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {others.map((o) => (
+          <a href={p(`/portfolio/${o.slug}/`)} class="card group block overflow-hidden transition hover:-translate-y-1">
+            <div class="overflow-hidden bg-[#DDD0C0]">
+              <img src={o.image} alt={o.alt} class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" width="1200" height="900" />
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-coffee">{o.category}</p>
+              <h3 class="mt-2 font-serif text-2xl leading-tight text-espresso group-hover:text-coffee">{o.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-[#5A4D44]">{o.excerpt}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

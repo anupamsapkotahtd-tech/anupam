@@ -1,0 +1,11 @@
+---
+import BlogPostPage from '@/components/BlogPostPage.astro';
+import { getBlogPosts } from '@/content/blog';
+
+export function getStaticPaths() {
+  return getBlogPosts('ne').map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+---
+<BlogPostPage locale="ne" slug={slug as string} />
