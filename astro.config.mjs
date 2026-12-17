@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -33,8 +32,6 @@ function changefreqFor(url) {
   return 'monthly';
 }
 
-// Pull representative photos out of each built page so Google Image Search
-// and AI crawlers get image:loc / image:title entries in the sitemap.
 function imagesFor(url) {
   const p = pathnameOf(url);
   const file = path.join(ROOT, 'dist', p === '/' ? 'index.html' : `${p.replace(/\/$/, '')}/index.html`);
@@ -62,7 +59,6 @@ export default defineConfig({
   site: SITE,
   output: 'static',
   integrations: [
-    tailwind({ applyBaseStyles: false }),
     sitemap({
       i18n: {
         defaultLocale: 'en',
