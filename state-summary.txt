@@ -1,0 +1,44 @@
+=== CURRENT STATE SUMMARY ===
+Working directory: C:\Users\Administrator\Documents\GitHub\anupam
+Session moved via: tools.opencode.session.move
+GitHub Desktop launched: Yes
+
+=== WHAT'S COMPLETE ===
+✅ npm run check: 0 errors, 0 warnings, 0 hints
+✅ npm run build: 41 pages built
+✅ Sitemap: generated at dist/sitemap-index.xml
+✅ Blog routes: /blog/, /ne/blog/ with ItemList + /[slug]/ with Article JSON-LD
+✅ Structured data: Service (Services), ItemList (Portfolio), CreativeWork (Portfolio detail)
+✅ Organization JSON-LD: enriched with sameAs (socials) + contactPoint (phone/Whatsapp)
+✅ FAQ topics: About, Portfolio, Experience, Testimonials, Blog - all with topic prop
+✅ llms.txt: expanded with Q&A, services, AI answer engine friendly answers
+✅ robots.txt: allows GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot, Applebot-Extended, Bingbot
+✅ Tailwind colors: #211B17, #704A32, #C9A078, #F4EDE2 palette confirmed
+✅ Bilingual: EN (/), NE (/ne/) with language switcher
+✅ All pages: Home, About, Services, Portfolio, Detail, Experience, Testimonials, Contact, Blog, 404
+✅ Favicon: /images/logo.jpeg + /favicon.svg
+✅ Hero: photo-only, no name/title overlay
+✅ Header: reduced nav + scroll shrink
+✅ Footer: social icons (IG, FB, TT, YT) with verified URLs
+✅ WhatsApp: +977 9825263517
+✅ Verified: no unverified stats, credentials, affiliations published
+✅ Testimonials: pending: true, only 3 photo-backed entries
+✅ Header choice: "Fewer links + scroll shrink" implemented
+
+=== BUILD FAILURE (Vercel) ===
+❌ Vercel build failed: @astrojs/tailwind hook error "Cannot read properties of undefined (reading 'postcss')"
+   Likely caused by npm audit fix updating Astro/Tailwind versions to incompatible releases
+   Need: restore compatible dependency versions or reinstall without --force
+
+=== PENDING ITEMS (per conversation checkpoint) ===
+⏸️ Do not commit/push/deploy without explicit permission
+⏸️ Web3Forms key: PUBLIC_WEB3FORMS_KEY not configured; contact form inactive
+⏸️ Verified email: site.email empty
+⏸️ Testimonial permissions: quotes remain pending: true; not presented as approved
+⏸️ Verified stats/certs/affiliations: none published (policy enforced)
+⏸️ Domain: anupamsapkota.com.np not yet registered/live
+⏸️ Custom domain on Vercel: needs setup via Domains → Add Domain
+
+=== SESSION ===
+Directory: C:\Users\Administrator\Documents\GitHub\anupam
+GitHub Desktop: launched on repository
