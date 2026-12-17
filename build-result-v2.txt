@@ -1,0 +1,32 @@
+﻿
+> anupam-sapkota-portfolio@1.0.0 build
+> astro check && astro build
+
+powershell : [31m[1m19:56:55[22m [ERROR] [@astrojs/tailwind][39m An unhandled error occurred while running the 
+[1m"astro:config:setup"[22m hook
+At line:1 char:1
++ powershell -ExecutionPolicy Bypass -File "C:\Users\Administrator\Docu ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m[1m19:56:...etup"[22m hook:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Cannot read properties of undefined (reading 'postcss')
+  [1mLocation:[22m
+    [4mC:\Users\Administrator\Documents\GitHub\anupam\node_modules\@astrojs\tailwind\dist\index.js:78:22[24m
+  [1mStack trace:[22m
+[2m    at astro:config:setup 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/@astrojs/tailwind/dist/index.js:78:22)
+    at async withTakingALongTimeMsg 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/integrations/hooks.js:23:10)
+    at async runHookInternal 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/integrations/hooks.js:36:3)
+    at async runHookConfigSetup 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/integrations/hooks.js:140:33)
+    at async sync 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/core/sync/index.js:36:13)
+    at async check 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/cli/check/index.js:30:3)
+    at async runCommand 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/cli/index.js:196:24)
+    at async cli 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/cli/index.js:214:3)[22m

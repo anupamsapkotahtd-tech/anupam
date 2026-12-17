@@ -1,0 +1,11 @@
+﻿powershell : Processing -File 'C:\Users\Administrator\Documents\GitHub\anupam\fix-tailwindv3.bat' failed because the 
+file does not have a '.ps1' extension. Specify a valid Windows PowerShell script file name, and then try again.
+At line:1 char:1
++ powershell -ExecutionPolicy Bypass -File "C:\Users\Administrator\Docu ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Processing -Fil...then try again.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
