@@ -10,12 +10,21 @@ const c = getContent(locale);
 const p = (path: string) => localizedPath(path, locale);
 const items = c.portfolio.items as any[];
 const item = items.find((i) => i.slug === slug);
+const creativeWorkJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: item.title,
+  description: item.excerpt,
+  image: new URL(item.image, site.url).toString(),
+  author: { '@id': `${site.url}/#person` },
+  publisher: { '@id': `${site.url}/#organization` }
+};
 if (!item) {
   throw new Error(`Portfolio item not found: ${slug}`);
 }
 const others = items.filter((i) => i.slug !== slug).slice(0, 3);
 ---
-<BaseLayout title={`${item.title} | ${site.name}`} description={item.excerpt || c.meta.portfolio.description} locale={locale} image={item.image}>
+<BaseLayout title={`${item.title} | ${site.name}`} description={item.excerpt || c.meta.portfolio.description} locale={locale} image={item.image} jsonLd={[creativeWorkJsonLd]}>
   <article>
     <section class="bg-espresso text-cream section-pad">
       <div class="container-shell max-w-5xl">

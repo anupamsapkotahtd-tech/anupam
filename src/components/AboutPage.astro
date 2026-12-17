@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { site, ui, localizedPath, type Locale } from '@/config/site';
 import { getContent } from '@/content';
+import FaqSection from './FaqSection.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = ui[locale];
@@ -89,4 +90,5 @@ const p = (path: string) => localizedPath(path, locale);
       </div>
     </div>
   </section>
+  <FaqSection locale={locale} topic="about" />
 </BaseLayout>

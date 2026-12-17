@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { ui, localizedPath, type Locale } from '@/config/site';
+import { site, ui, localizedPath, type Locale } from '@/config/site';
 import { getContent } from '@/content';
 import FaqSection from './FaqSection.astro';
 interface Props { locale: Locale }
@@ -8,6 +8,15 @@ const { locale } = Astro.props;
 const t = ui[locale];
 const c = getContent(locale);
 const p = (path: string) => localizedPath(path, locale);
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: c.services.title,
+  description: c.services.lead,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: ['Nepal', 'International'],
+  serviceType: ['Coffee Training', 'Barista Training', 'Cafe Consulting', 'Coffee Education', 'Workforce Development'],
+};
 const images = [
   '/images/highlights/coffee-education.jpeg',
   '/images/portfolio/latte-art-session.jpeg',
@@ -19,7 +28,7 @@ const images = [
   '/images/portfolio/training-session.jpeg',
 ];
 ---
-<BaseLayout title={c.meta.services.title} description={c.meta.services.description} locale={locale}>
+<BaseLayout title={c.meta.services.title} description={c.meta.services.description} locale={locale} jsonLd={[serviceJsonLd]}>
   <section class="bg-espresso text-cream section-pad">
     <div class="container-shell max-w-4xl">
       <p class="eyebrow eyebrow-on-dark">{locale === 'ne' ? 'सेवाहरू' : 'Services'}</p>

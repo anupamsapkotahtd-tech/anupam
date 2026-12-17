@@ -5,10 +5,21 @@ import { getContent } from '@/content';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const c = getContent(locale);
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: locale === 'ne' ? 'कफी प्रशिक्षण पोर्टफोलियो' : 'Coffee Training Portfolio',
+  itemListElement: c.portfolio.items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.title,
+    item: item.slug
+  }))
+};
 const categories = c.portfolio.categories;
 const prefix = (path: string) => (locale === 'ne' ? (path === '/' ? '/ne/' : '/ne' + path) : path);
 ---
-<BaseLayout title={c.meta.portfolio.title} description={c.meta.portfolio.description} locale={locale}>
+<BaseLayout title={c.meta.portfolio.title} description={c.meta.portfolio.description} locale={locale} jsonLd={[itemListJsonLd]}>
   <section class="bg-espresso text-cream section-pad">
     <div class="container-shell max-w-4xl">
       <p class="eyebrow eyebrow-on-dark">{locale === 'ne' ? 'पोर्टफोलियो' : 'Portfolio'}</p>

@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ui, localizedPath, type Locale } from '@/config/site';
 import { getContent } from '@/content';
+import FaqSection from './FaqSection.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = ui[locale];
@@ -40,11 +41,13 @@ const p = (path: string) => localizedPath(path, locale);
           </blockquote>
         ))}
       </div>
-      <div class="mt-12 rounded-2xl bg-[#EFE6D8] p-8 md:p-10">
-        <h2 class="font-serif text-3xl text-espresso">{locale === 'ne' ? 'तपाईंको पनि कथा हुन सक्छ।' : 'Your story could be next.'}</h2>
-        <p class="mt-3 max-w-2xl leading-7 text-[#5A4D44]">{locale === 'ne' ? 'व्यावसायिक कफी सीप, तालिम वा परामर्शका लागि सम्पर्क गर्नुहोस्।' : 'Get in touch for professional coffee skills, training, or consulting support.'}</p>
-        <a href={p('/contact/')} class="btn-primary mt-6">{t.ctaPrimary}</a>
-      </div>
     </div>
   </section>
+
+  <section class="rounded-2xl bg-[#EFE6D8] p-8 md:p-10">
+    <h2 class="font-serif text-3xl text-espresso">{locale === 'ne' ? 'तपाईंको पनि कथा हुन सक्छ।' : 'Your story could be next.'}</h2>
+    <p class="mt-3 max-w-2xl leading-7 text-[#5A4D44]">{locale === 'ne' ? 'व्यावसायिक कफी सीप, तालिम वा परामर्शका लागि सम्पर्क गर्नुहोस्।' : 'Get in touch for professional coffee skills, training, or consulting support.'}</p>
+    <a href={p('/contact/')} class="btn-primary mt-6">{t.ctaPrimary}</a>
+  </section>
+  <FaqSection locale={locale} topic="testimonials" />
 </BaseLayout>

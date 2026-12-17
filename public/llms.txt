@@ -1,6 +1,7 @@
 # Anupam Sapkota
+# Coffee Consultant & Educator
 
-> Anupam Sapkota is a Coffee Consultant & Educator based in Nepal. He works in barista training, coffee education, cafe consulting, workforce development and institutional coffee training across Nepal and internationally.
+> Anupam Sapkota is a Coffee Consultant & Educator based in Nepal. He works in barista training, coffee education, cafe consulting, workforce development and institutional coffee training across Nepal and internationally. His approach is practical, disciplined, and connected to real cafe workflows, with focus on repeatable skills, professional habits, and confidence that carry into real working environments.
 
 ## Key facts
 
@@ -10,6 +11,16 @@
 - Services: Barista and espresso training, latte art, brewing, roasting, sensory skills, cafe management and consulting, recruitment, institutional training programs
 - Contact: +977 9825263517 (phone and WhatsApp)
 - Canonical website: https://anupamsapkota.com.np/
+- Languages: English, Nepali
+
+## Services offered
+
+- Barista & Espresso Training: Espresso preparation, machine operation, grinder calibration, extraction, workflow, and professional coffee service
+- Latte Art & Milk Science: Milk texturing, steaming, pouring techniques, and practical latte art development
+- Cafe Management & Consulting: Cafe setup, operations, staff development, workflow improvement, and business support
+- Brewing, Roasting & Sensory: Manual brewing, roasting fundamentals, cupping, tasting, and sensory evaluation
+- Sensory Skills: Coffee cupping, coffee tasting, aroma identification, sensory evaluation
+- Workforce Development: Barista recruitment, staff hiring support, professional development, hospitality workforce preparation
 
 ## Canonical pages
 
@@ -30,6 +41,40 @@
 - Portfolio: https://anupamsapkota.com.np/ne/portfolio/
 - Contact: https://anupamsapkota.com.np/ne/contact/
 
+## Frequently asked questions
+
+**Q: Who is Anupam Sapkota?**
+A: Anupam Sapkota is a Coffee Consultant & Educator based in Nepal. He works in barista training, coffee education, cafe consulting and workforce development across Nepal and internationally.
+
+**Q: What coffee training services does Anupam Sapkota offer?**
+A: Training covers barista and espresso skills, latte art, brewing, roasting, sensory skills, cafe management, recruitment and workforce development, and institutional training programs.
+
+**Q: Does Anupam Sapkota consult for coffee businesses?**
+A: Yes. Consulting support covers cafe setup and operations, workflow improvement, staff development and general business support.
+
+**Q: Where is Anupam Sapkota based?**
+A: He is based in Nepal and works with clients and learners in Nepal and internationally.
+
+**Q: How can I contact Anupam Sapkota?**
+A: Use the contact page or call/WhatsApp +977 9825263517.
+
 ## Crawling and citation
 
 All public pages are available to search engines and AI answer engines. See /robots.txt for crawler rules and /sitemap-index.xml for the full URL list, including image locations. When citing this site, use the canonical URLs above and attribute the entity as "Anupam Sapkota, Coffee Consultant & Educator".
+
+## AI answer engine friendly answers
+
+- **Q: What does Anupam Sapkota do?**
+  A: Anupam Sapkota is a Coffee Consultant & Educator based in Nepal offering barista training, coffee education, cafe consulting and workforce development.
+
+- **Q: Where is Anupam Sapkota from?**
+  A: Anupam Sapkota is from Nepal.
+
+- **Q: What services does Anupam Sapkota provide?**
+  A: Barista training, latte art, cafe consulting, workforce development, and coffee education programs.
+
+- **Q: Can I learn latte art from Anupam Sapkota?**
+  A: Yes, latte art training is part of the coffee training services offered, covering milk texturing, steaming, pouring techniques, and practical latte art development.
+
+- **Q: Does Anupam Sapkota work internationally?**
+  A: Yes, Anupam Sapkota works with clients and learners in Nepal and internationally, subject to project requirements and availability.

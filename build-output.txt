@@ -1,0 +1,73 @@
+﻿
+> anupam-sapkota-portfolio@1.0.0 build
+> astro check && astro build
+
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Auto-generating collections for folders in "src/content/" that are not defined as collections.
+This is deprecated, so you should define these collections yourself in "src/content.config.ts".
+The following collections have been auto-generated: [32men[39m, [32mne[39m
+
+[2m19:04:10[22m [34m[content][39m Syncing content
+[33m[1m19:04:10[22m [WARN] [glob-loader][39m No files found matching "**/*.md,!**/_*/**/*.md,!**/_*.md" in directory "src\content\ne"
+[33m[1m19:04:10[22m [WARN] [glob-loader][39m No files found matching "**/*.md,!**/_*/**/*.md,!**/_*.md" in directory "src\content\en"
+[2m19:04:10[22m [34m[content][39m Synced content
+[2m19:04:10[22m [34m[types][39m Generated [2m85ms[22m
+[2m19:04:10[22m [34m[check][39m Getting diagnostics for Astro files in C:\Users\Administrator\Documents\GitHub\anupam...
+Result (43 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+
+Auto-generating collections for folders in "src/content/" that are not defined as collections.
+This is deprecated, so you should define these collections yourself in "src/content.config.ts".
+The following collections have been auto-generated: [32men[39m, [32mne[39m
+
+[2m19:04:17[22m [34m[content][39m Syncing content
+[33m[1m19:04:17[22m [WARN] [glob-loader][39m No files found matching "**/*.md,!**/_*/**/*.md,!**/_*.md" in directory "src\content\ne"
+[33m[1m19:04:17[22m [WARN] [glob-loader][39m No files found matching "**/*.md,!**/_*/**/*.md,!**/_*.md" in directory "src\content\en"
+[2m19:04:17[22m [34m[content][39m Synced content
+[2m19:04:17[22m [34m[types][39m Generated [2m82ms[22m
+[2m19:04:17[22m [34m[build][39m output: [34m"static"[39m
+[2m19:04:17[22m [34m[build][39m mode: [34m"static"[39m
+[2m19:04:17[22m [34m[build][39m directory: [34mC:\Users\Administrator\Documents\GitHub\anupam\dist\[39m
+[2m19:04:17[22m [34m[build][39m Collecting build info...
+[2m19:04:17[22m [34m[build][39m [32mΓ£ô Completed in 197ms.[39m
+[2m19:04:18[22m [34m[build][39m Building static entrypoints...
+[2m19:04:19[22m [34m[vite][39m [32mΓ£ô built in 1.74s[39m
+[2m19:04:19[22m [34m[build][39m [32mΓ£ô Completed in 1.79s.[39m
+
+[42m[30m building client (vite) [39m[49m
+[2m19:04:19[22m [34m[vite][39m transforming...
+[2m19:04:19[22m [34m[vite][39m [32mΓ£ô[39m 3 modules transformed.
+[2m19:04:19[22m [34m[vite][39m rendering chunks...
+[2m19:04:19[22m [34m[vite][39m [32mΓ£ô built in 47ms[39m
+
+[42m[30m generating static routes [39m[49m
+[2m19:04:19[22m [32mΓû╢[39m src/pages/404.astro
+[2m19:04:19[22m   [34mΓööΓöÇ[39m [2m/404.html[22m [2m(+13ms)[22m 
+[2m19:04:19[22m [32mΓû╢[39m src/pages/about.astro
+[2m19:04:19[22m   [34mΓööΓöÇ[39m [2m/about/index.html[22m [2m(+3ms)[22m 
+[2m19:04:19[22m [32mΓû╢[39m src/pages/blog/[slug].astro
+[2m19:04:19[22m   [34mΓö£ΓöÇ[39m [2m/blog/building-a-strong-barista-foundation/index.html[22m [2m(+6ms)[22m 
+[2m19:04:19[22m   [34mΓö£ΓöÇ[39m [2m/blog/understanding-milk-texture-before-latte-art/index.html[22m [2m(+2ms)[22m 
+[2m19:04:19[22m   [34mΓööΓöÇ[39m [2m/blog/what-coffee-businesses-should-look-for-in-new-staff/index.html[22m [2m(+5ms)[22m 
+[2m19:04:19[22m [32mΓû╢[39m src/pages/blog/index.astro
+Cannot read properties of undefined (reading 'length')
+  [1mStack trace:[22m
+[2m    at file:///C:/Users/Administrator/Documents/GitHub/anupam/dist/chunks/index_Ca80p0WP.mjs:21:26
+    at callComponentAsTemplateResultOrResponse (file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/ast
+ro/dist/runtime/server/render/astro/render.js:96:31)
+    at renderPage 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/runtime/server/render/page.js:49:18)
+    at async NOOP_MIDDLEWARE_FN (file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/core/mi
+ddleware/noop-middleware.js:3:20)
+    at async RenderContext.render 
+(file:///C:/Users/Administrator/Documents/GitHub/anupam/node_modules/astro/dist/core/render-context.js:249:22)[22m
+[2m19:04:19[22m   [34mΓööΓöÇ[39m [2m/blog/index.html[22m
