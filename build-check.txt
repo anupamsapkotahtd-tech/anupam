@@ -1,0 +1,12 @@
+﻿
+> anupam-sapkota-portfolio@1.0.0 build
+> astro check && astro build
+
+powershell : 'astro' is not recognized as an internal or external command,
+At line:1 char:1
++ powershell -ExecutionPolicy Bypass -File "C:\Users\Administrator\Docu ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ('astro' is not ...ternal command,:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+operable program or batch file.
